@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {cn} from '@/lib/sodium/utils';
 import {Button} from '@/components/sodium/ui/button';
@@ -375,10 +374,8 @@ export function MachineView({machine, line, customer}: {machine: Machine; line: 
     <div className="flex flex-col gap-6 p-6 max-sm:p-4">
       <PageTrail line={line} machine={machine}/>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <div className="flex flex-col">
-          <h1 className="type-title">{machine.type} {machine.objectNo}</h1>
-          <Link href={`/machines/${line.objectNo}`} className="self-start type-code text-text-2 underline-offset-2 hover:underline focus-visible:focus-ring">Sorting line {line.objectNo}</Link>
-        </div>
+        {/* The sorting line is in the breadcrumbs above, so the title stands alone. */}
+        <h1 className="type-title">{machine.type} {machine.objectNo}</h1>
         <div className="ms-auto flex flex-wrap items-center gap-x-4 gap-y-2 max-sm:ms-0">
           <LiveIndicator updated={relativeTime(feed.sinceTick)}/>
           <SegmentedControl aria-label="Time range" value={range} onValueChange={value => setRange(value as RangeKey)}>
