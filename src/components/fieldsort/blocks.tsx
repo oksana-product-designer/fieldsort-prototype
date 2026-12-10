@@ -58,15 +58,13 @@ export function ModuleUptimeRow({beats, name}: {beats: Beat[]; name: string}) {
   </div>;
 }
 
-/** 48 half-hour blocks of compressed air: available, or out for any part of the half hour. */
-export function AirStrip({outages, label}: {outages: {from: number; to: number}[]; label: string}) {
-  // Outages are minutes before now; block i runs from (48 - i) to (47 - i) half hours before now.
-  const out = (i: number) => outages.some(o => (48 - i) * 30 > o.to && (47 - i) * 30 < o.from);
+/** 48 half-hour blocks of compressed air, oldest first: available, or out for any part of the half hour. */
+export function AirStrip({out, label}: {out: boolean[]; label: string}) {
   return <div role="img" aria-label={label} className="flex h-7 min-w-0 gap-px">
-    {Array.from({length: 48}, (_, i) => <Block
+    {out.map((down, i) => <Block
       key={i}
-      fill={out(i) ? uptimeFill.down : uptimeFill.running}
-      label={`${halfHourBlockLabel(i)} · ${out(i) ? 'Unavailable' : 'Available'}`}
+      fill={down ? uptimeFill.down : uptimeFill.running}
+      label={`${halfHourBlockLabel(i)} · ${down ? 'Unavailable' : 'Available'}`}
     />)}
   </div>;
 }

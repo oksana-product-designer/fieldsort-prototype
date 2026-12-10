@@ -17,7 +17,7 @@ export function rng(seed: number) {
   };
 }
 
-function hash(text: string) {
+export function hash(text: string) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
   return h >>> 0;
@@ -50,6 +50,8 @@ export const METRICS = {
   m3Temp: {key: 'm3Temp', min: 42, max: 68, noise: 0.04, last: 52.4, digits: 2},
   m1Disk: {key: 'm1Disk', min: 46, max: 60, noise: 0.015, last: 52.108, digits: 3},
   m3Disk: {key: 'm3Disk', min: 36, max: 50, noise: 0.015, last: 42.7, digits: 2},
+  m1Mem: {key: 'm1Mem', min: 210, max: 290, noise: 0.02, last: 249.36, digits: 2},
+  m3Mem: {key: 'm3Mem', min: 210, max: 290, noise: 0.02, last: 251.02, digits: 2},
 } satisfies Record<string, Metric>;
 
 export type MetricKey = keyof typeof METRICS;
@@ -103,11 +105,14 @@ export const MODULE_UPTIME: Record<ModuleId, Beat[]> = {
 // ---------- Compressed air ----------
 
 /** Outages in the 24 h window, as minutes before now: 22:00 to 23:00, 09:00 to 09:30, and the last hour. */
-export const AIR_OUTAGES: {from: number; to: number}[] = [
+const AIR_OUTAGES: {from: number; to: number}[] = [
   {from: 16.5 * 60, to: 15.5 * 60},
   {from: 5.5 * 60, to: 5 * 60},
   {from: 60, to: 0},
 ];
+
+/** The window as 48 half hours, oldest first: true where the air was out for any part of it. */
+export const AIR_OUT: boolean[] = Array.from({length: 48}, (_, i) => AIR_OUTAGES.some(o => (48 - i) * 30 > o.to && (47 - i) * 30 < o.from));
 
 // ---------- Missed pulses, hourly ----------
 

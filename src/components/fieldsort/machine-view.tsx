@@ -15,16 +15,17 @@ import {useScrollTabStop} from '@/lib/sodium/scroll';
 import {DataList, DataListItem, DataListLabel, DataListValue} from '@/components/sodium/ui/data-list';
 import {Icon, Checkmark, WarningAlt} from '@/components/sodium/icon';
 import {
-  ABOUT, AIR_OUTAGES, MODULE_UPTIME, LIMITS, M2_LAST, MEMORY_TOTAL_GB, MODULES, hourlyMissed, machinePhoto, runningHours,
+  ABOUT, LIMITS, M2_LAST, MEMORY_TOTAL_GB, MODULES, machinePhoto, runningHours,
   type Machine, type ModuleId,
 } from '@/lib/fieldsort/mockData';
 import {NOW, RANGES, axisTicks, clock, relativeTime, type RangeKey} from '@/lib/fieldsort/time';
-import {useLiveFeed} from './use-live-feed';
+import {useLiveBlocks, useLiveFeed} from './use-live-feed';
 import {TimeChart, LimitKey, SeriesSwatch, type SeriesTone} from './time-chart';
 import {AirStrip, BlockKey, ModuleUptimeRow, UptimeStrip} from './blocks';
 import {HealthBadge, InfoTip, LiveIndicator, TweenNumber} from './bits';
 import {Cell, Row} from './table-rows';
 import {PageTrail} from './page-trail';
+import {HourlyStems} from './hourly-stems';
 
 // ---------- Small parts ----------
 
@@ -202,16 +203,33 @@ function ModuleChart({title, m1, m3, range, domain, gridlines, unit, digits, lim
 
 // ---------- Compressed air ----------
 
-function AirSupply() {
-  const windowMin = 24 * 60;
-  const unavailable = AIR_OUTAGES.reduce((sum, o) => sum + (o.from - o.to), 0);
-  const available = windowMin - unavailable;
+/** Runs of outage in the 48 half hours, as the first and last block of each. */
+function outageRuns(out: boolean[]) {
+  const runs: [number, number][] = [];
+  out.forEach((down, i) => {
+    if (!down) return;
+    const run = runs[runs.length - 1];
+    if (run && run[1] === i - 1) run[1] = i;
+    else runs.push([i, i]);
+  });
+  return runs;
+}
+
+function AirSupply({out}: {out: boolean[]}) {
+  const unavailable = out.filter(Boolean).length * 30;
+  const available = 24 * 60 - unavailable;
+  const runs = outageRuns(out);
   const hm = (min: number) => `${Math.floor(min / 60)} h ${min % 60} m`;
   const ticks = axisTicks('24h');
-  const summary = `Compressed air over the last 24 hours: unavailable ${AIR_OUTAGES.length} times, ${AIR_OUTAGES.map(o => `${clock(NOW - o.from * 60_000)} to ${o.to === 0 ? 'now' : clock(NOW - o.to * 60_000)}`).join(', ')}.`;
+  // Block i runs from (48 - i) to (47 - i) half hours before now.
+  const at = (halfHours: number) => clock(NOW - halfHours * 30 * 60_000);
+  const times = runs.length === 1 ? 'once' : `${runs.length} times`;
+  const summary = runs.length === 0
+    ? 'Compressed air over the last 24 hours: available throughout.'
+    : `Compressed air over the last 24 hours: unavailable ${times}, ${runs.map(([a, b]) => `${at(48 - a)} to ${b === 47 ? 'now' : at(47 - b)}`).join(', ')}.`;
   return <section aria-label="Compressed air supply" className="frame flex flex-col gap-3 p-inset">
     <TileLabel>Compressed air supply</TileLabel>
-    <AirStrip outages={AIR_OUTAGES} label={summary}/>
+    <AirStrip out={out} label={summary}/>
     <div aria-hidden className="relative h-4">
       {ticks.map(t => <span
         key={t.index}
@@ -221,7 +239,7 @@ function AirSupply() {
     </div>
     <div className="flex flex-wrap gap-x-5 gap-y-1">
       <BlockKey kind="running">Available · {hm(available)}</BlockKey>
-      <BlockKey kind="down">Unavailable · {hm(unavailable)} · {AIR_OUTAGES.length} times</BlockKey>
+      <BlockKey kind="down">Unavailable · {hm(unavailable)} · {times}</BlockKey>
     </div>
   </section>;
 }
@@ -236,7 +254,9 @@ function Slotted({children}: {children: ReactNode}) {
   return <span className="inline-flex items-center justify-end gap-1">{children}<WarnSlot/></span>;
 }
 
-function Readings({temps, disks, ages}: {temps: Record<'m1' | 'm3', number>; disks: Record<'m1' | 'm3', number>; ages: Record<ModuleId, string>}) {
+function Readings({temps, disks, memory, ages}: {
+  temps: Record<'m1' | 'm3', number>; disks: Record<'m1' | 'm3', number>; memory: Record<'m1' | 'm3', number>; ages: Record<ModuleId, string>;
+}) {
   const drawn = useDrawn();
   const scroller = useRef<HTMLDivElement>(null);
   const tab = useScrollTabStop(scroller);
@@ -259,7 +279,8 @@ function Readings({temps, disks, ages}: {temps: Record<'m1' | 'm3', number>; dis
       {MODULES.map(m => {
         const disk = m.stale ? m.disk : disks[m.id as 'm1' | 'm3'];
         const temp = m.stale ? m.temp : temps[m.id as 'm1' | 'm3'];
-        const used = ((MEMORY_TOTAL_GB - m.memoryGb) / MEMORY_TOTAL_GB) * 100;
+        const free = m.stale ? m.memoryGb : memory[m.id as 'm1' | 'm3'];
+        const used = ((MEMORY_TOTAL_GB - free) / MEMORY_TOTAL_GB) * 100;
         // The warning follows the value. In the number columns the other rows keep an empty slot of its width, so the
         // values stay right-aligned with each other.
         const warn = m.stale ? <Icon icon={WarningAlt} size={14} label="Stale"/> : null;
@@ -277,7 +298,7 @@ function Readings({temps, disks, ages}: {temps: Record<'m1' | 'm3', number>; dis
           <Cell>
             <div className="flex items-center justify-end gap-2">
               <Meter size="sm" value={drawn ? used : 0} warnAt={LIMITS.memory / 100} failAt={null} aria-label={`${m.name} memory used`} className="w-16"/>
-              <span className={cn('inline-flex w-28 shrink-0 items-center justify-end gap-1 type-code', m.stale && 'text-fail-text')}>{m.memoryGb.toFixed(2)} GB{slot}</span>
+              <span className={cn('inline-flex w-28 shrink-0 items-center justify-end gap-1 type-code', m.stale && 'text-fail-text')}>{free.toFixed(2)} GB{slot}</span>
             </div>
           </Cell>
           <Cell numeric className={cn(m.stale && 'text-fail-text')}><span className="inline-flex items-center justify-end gap-1">{temp.toFixed(2)} °C{slot}</span></Cell>
@@ -341,7 +362,14 @@ export function MachineView({machine, line, customer}: {machine: Machine; line: 
     m2: relativeTime(MODULES[1].ageSec + feed.elapsed),
     m3: relativeTime(feed.ticks ? feed.sinceTick : MODULES[2].ageSec + feed.elapsed),
   };
-  const missed = hourlyMissed(machine.objectNo);
+  const blocks = useLiveBlocks(feed, machine.objectNo, machine.uptime);
+  const missed = blocks.missedHourly;
+  const missedAvg = missed.reduce((a, b) => a + b, 0) / missed.length;
+  // Bar i is the hour from 15:00 yesterday on; the last is the hour in progress.
+  const missedHours = missed.map((_, i) => `${String((15 + i) % 24).padStart(2, '0')}:00`);
+  const peak = missed.indexOf(Math.max(...missed));
+  const low = missed.indexOf(Math.min(...missed));
+  const airOut = blocks.air[blocks.air.length - 1];
 
   return <TooltipProvider>
     <div className="flex flex-col gap-6 p-6 max-sm:p-4">
@@ -366,8 +394,8 @@ export function MachineView({machine, line, customer}: {machine: Machine; line: 
             <TileGrid className="grid-cols-4 min-[1025px]:max-[1281px]:grid-cols-2 max-[769px]:grid-cols-2 max-sm:grid-cols-1">
               <Tile>
                 <TileLabel info="Hours the machine ran in the last 24 hours">Uptime</TileLabel>
-                <p className="flex items-baseline gap-1.5"><span className="type-heading">{runningHours(machine.uptime)} h</span><span className="type-body-sm text-text-2">active</span></p>
-                <UptimeStrip blocks={machine.uptime} size="lg" total={false} className="mt-auto"/>
+                <p className="flex items-baseline gap-1.5"><span className="type-heading">{runningHours(blocks.uptime)} h</span><span className="type-body-sm text-text-2">active</span></p>
+                <UptimeStrip blocks={blocks.uptime} size="lg" total={false} className="mt-auto"/>
                 <div className="flex flex-wrap gap-x-3 gap-y-1">
                   <BlockKey kind="running">Running</BlockKey><BlockKey kind="idle">Idle</BlockKey><BlockKey kind="down">Down</BlockKey>
                 </div>
@@ -378,8 +406,11 @@ export function MachineView({machine, line, customer}: {machine: Machine; line: 
             </TileGrid>
           </Section>
 
-          <Section title="Reject Separator Monitoring" badge={<HealthBadge tone="fail">No compressed air available</HealthBadge>}>
-            <AirSupply/>
+          <Section
+            title="Reject Separator Monitoring"
+            badge={airOut ? <HealthBadge tone="fail">No compressed air available</HealthBadge> : <HealthBadge tone="ok">Compressed air available</HealthBadge>}
+          >
+            <AirSupply out={blocks.air}/>
             {/* Two tiles apart on a wide screen; stacked below that, where the hourly stems need the full width to read. */}
             <div className="grid gap-4 min-[1281px]:grid-cols-2">
               <SparkTile
@@ -391,13 +422,27 @@ export function MachineView({machine, line, customer}: {machine: Machine; line: 
               <Tile className="frame">
                 <TileLabel info="Sensor signal reliability metric">Missed Pulses</TileLabel>
                 <Figure value={last('missed')} digits={3} unit="%"/>
-                <span className="type-code-sm text-text-2">Hourly · avg 4.71%</span>
+                {/* The facts a person looks for in the hours, so they need not read every stem. */}
+                <p className="flex flex-wrap gap-x-3 gap-y-0.5 type-code-sm text-text-2">
+                  <span>Hourly · avg {missedAvg.toFixed(2)}%</span>
+                  <span>Peak {missed[peak].toFixed(1)}% at {missedHours[peak]}</span>
+                  <span>Low {missed[low].toFixed(1)}% at {missedHours[low]}</span>
+                </p>
+                {/* On a desktop every hour's value is printed; narrower, the values move into a readout and the hours
+                    are labelled every six. */}
                 <StemChart
+                  className="max-[1025px]:hidden"
                   label="Missed pulses per hour, last 24 hours"
-                  data={missed.map((value, i) => ({hour: String((15 + i) % 24).padStart(2, '0'), value}))}
+                  data={missed.map((value, i) => ({hour: missedHours[i].slice(0, 2), value}))}
                   xKey="hour" valueKey="value" xLabel="Hour" valueLabel="Missed pulses"
                   tone="accent" area={false} height={140}
                   valueFormat={x => x.toFixed(1)}
+                />
+                <HourlyStems
+                  className="min-[1025px]:hidden"
+                  label="Missed pulses per hour, last 24 hours"
+                  hours={missedHours} values={missed} valueLabel="Missed pulses" valueFormat={x => `${x.toFixed(1)}%`}
+                  height={140}
                 />
               </Tile>
             </div>
@@ -411,7 +456,7 @@ export function MachineView({machine, line, customer}: {machine: Machine; line: 
                   <span className="flex w-24 shrink-0 items-center gap-2 type-label-sm text-text-2">
                     <SeriesSwatch tone={moduleTone[m.id]} off={m.id === 'm2'}/>Module {i + 1}
                   </span>
-                  <ModuleUptimeRow beats={MODULE_UPTIME[m.id]} name={`Module ${i + 1}`}/>
+                  <ModuleUptimeRow beats={blocks.modules[m.id]} name={`Module ${i + 1}`}/>
                 </div>)}
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -428,7 +473,10 @@ export function MachineView({machine, line, customer}: {machine: Machine; line: 
                 unit="%" digits={2} limit={LIMITS.disk} stale={M2_LAST.disk} staleAge={moduleAges.m2}
               />
             </div>
-            <Readings temps={{m1: last('m1Temp'), m3: last('m3Temp')}} disks={{m1: last('m1Disk'), m3: last('m3Disk')}} ages={moduleAges}/>
+            <Readings
+              temps={{m1: last('m1Temp'), m3: last('m3Temp')}} disks={{m1: last('m1Disk'), m3: last('m3Disk')}}
+              memory={{m1: last('m1Mem'), m3: last('m3Mem')}} ages={moduleAges}
+            />
           </Section>
         </div>
 

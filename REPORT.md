@@ -68,6 +68,13 @@ page, 5.72:1 on its tint. Dark readout: fail 6.14:1, accent 8.42:1.
   one of the two Quality Grader shots, Dividers one of the two Divider shots. They carry a real manufacturer's logo, while the rest of the prototype is
   fictional.
 - **Page 1 of the list ends with a generated row** (82988424, Lindgren Growers) after the nine given ones.
+- **Missed pulses per hour, below 1025 wide**, is `HourlyStems` instead of Sodium's StemChart: StemChart prints all
+  24 values and hours turned sideways, which a tablet or phone cannot read. The same stems and heads stay; a value shows
+  on hover, tap or the arrow keys, the hours are labelled every six, and peak and low hours sit in text above.
+- **The whole dashboard is live.** The 24 h strips (machine uptime, compressed air, module uptime) and the hourly
+  missed-pulse bars move at the 24 h charts' pace: one half hour per 4 s reading, whichever range is picked. New blocks
+  follow the one before, so outages and downtime come and go; the Reject Separator badge follows the air's latest
+  half hour. Free memory drifts like the other readings; Module 2 stays without data.
 - **Live values drift** every 4 s, so readings in the screenshots differ a little from the spec's figures (e.g. Module 1
   disk 52.011% instead of 52.108%); Module 2 never changes.
 
