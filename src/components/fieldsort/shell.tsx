@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {Suspense, useState, type KeyboardEvent, type ReactNode} from 'react';
+import {Suspense, useEffect, useRef, useState, type ReactNode} from 'react';
 import {cn} from '@/lib/sodium/utils';
 import {Button} from '@/components/sodium/ui/button';
 import {Tag} from '@/components/sodium/ui/tag';
@@ -93,21 +93,29 @@ function Header({onMenu}: {onMenu: () => void}) {
   </header>;
 }
 
-/** Escape closes the rail opened by keyboard focus: focus leaves the panel, so it folds back. */
-function closeOnEscape(event: KeyboardEvent<HTMLDivElement>) {
-  if (event.key !== 'Escape') return;
-  (document.activeElement as HTMLElement | null)?.blur();
-}
-
 export function AppShell({children}: {children: ReactNode}) {
   const [menu, setMenu] = useState(false);
+  // Escape folds the rail: opened by keyboard, focus leaves it; opened by hover, it stays folded until the pointer
+  // leaves, so it can be dismissed without moving the pointer (WCAG 1.4.13).
+  const panel = useRef<HTMLDivElement>(null);
+  const [dismissed, setDismissed] = useState(false);
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      const el = panel.current;
+      if (event.key !== 'Escape' || !el) return;
+      if (el.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+      if (el.matches(':hover')) setDismissed(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   return <div className="flex min-h-dvh flex-col bg-page text-text-1">
     <Header onMenu={() => setMenu(true)}/>
     <div className="flex min-h-0 flex-1">
       {/* From 769 to 1280 wide the sidebar keeps only its icons, and opens over the page on hover or keyboard focus;
           fieldsort-theme.css holds that rail. Below 769 it moves into the menu sheet. */}
       <aside data-fs-side className="sticky top-(--fs-header) h-[calc(100dvh-var(--fs-header))] w-(--fs-sidebar) shrink-0 max-[769px]:hidden">
-        <div data-fs-side-panel onKeyDown={closeOnEscape} className="flex h-full flex-col border-e border-line bg-panel">
+        <div ref={panel} data-fs-side-panel data-fs-dismissed={dismissed || undefined} onPointerLeave={() => setDismissed(false)} className="flex h-full flex-col border-e border-line bg-panel">
           <NavLinks/>
           <SidebarFoot/>
         </div>

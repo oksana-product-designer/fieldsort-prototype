@@ -1,0 +1,86 @@
+TITLE /machines ["Fieldsort","en",320,320,["H1:Machines"]]
+TITLE /machines/24681357 ["Fieldsort","en",320,320,["H1:Sorting Line 24681357"]]
+TITLE /machines/24681358 ["Fieldsort","en",320,320,["H1:Quality Grader 24681358","H2:Quality Grader Monitoring","H3:Computing Power Usage","H3:Uptime","H3:Belt Speed","H3:Belt Usage","H3:Missed Pulses","H2:Reject Separator Monitoring","H3:Compressed air supply","H3:Computing Power Usage","H3:Missed Pulses","H2:Computing Modules Monitoring"]]
+
+TAB WALK /machines 1280
+1 a "Fieldsort, machines" outline 2px rgb(74, 106, 20) @28
+2 button "Notifications, 4 new" outline 2px rgb(74, 106, 20) @24
+3 button "Settings" outline 2px rgb(74, 106, 20) @24
+4 button "Log out" outline 2px rgb(74, 106, 20) @24
+5 a "Machines" outline 2px rgb(74, 106, 20) @80
+6 a "Customers" outline 2px rgb(74, 106, 20) @114
+7 a "Knowledge Center(opens in a new tab)" outline 2px rgb(74, 106, 20) @781
+8 a "+31 (0)111 23 00 02" outline 2px rgb(74, 106, 20) @852
+9 a "service@fieldsort.example" outline 2px rgb(74, 106, 20) @872
+10 input "Search by object number, customer or loc" NO-RING @156
+11 input[combobox] "Country" NO-RING @156
+12 button "Object No." outline 2px rgb(74, 106, 20) @207
+13 button "Customer" outline 2px rgb(74, 106, 20) @207
+14 button "State" outline 2px rgb(74, 106, 20) @207
+15 button "Show the 2 machines on line 24681357" outline 2px rgb(74, 106, 20) @243
+16 a "24681357" outline 2px rgb(74, 106, 20) @247
+17 button "Actions for line 24681357" outline 2px rgb(74, 106, 20) @243
+18 button "Show the 3 machines on line 13579246" outline 2px rgb(74, 106, 20) @283
+19 a "13579246" outline 2px rgb(74, 106, 20) @287
+20 button "Actions for line 13579246" outline 2px rgb(74, 106, 20) @283
+21 button "Show the machine on line 12345679" outline 2px rgb(74, 106, 20) @323
+22 a "12345679" outline 2px rgb(74, 106, 20) @327
+23 button "Actions for line 12345679" outline 2px rgb(74, 106, 20) @323
+24 button "Show the 2 machines on line 98765432" outline 2px rgb(74, 106, 20) @363
+25 a "98765432" outline 2px rgb(74, 106, 20) @367
+26 button "Actions for line 98765432" outline 2px rgb(74, 106, 20) @363
+
+MENU open, focus: button "Actions for line 24681357" outline 2px rgb(74, 106, 20) @243
+menu arrow: a[menuitem] "Open line page" shadow @274
+after Tab in menu: button "Show the 3 machines on line 13579246" outline 2px rgb(74, 106, 20) @283 menu open: false
+menu item: div[menuitem] "Reassign customer" shadow @306
+DIALOG focus: input[combobox] "" NO-RING @468 dialog: [ 'dialog', null, 'reassign customer of line 24681357' ]
+dialog tab cycle: ["button \"Cancel\" outline 2px rgb(74, 106, 20) @524","button \"Close\" outline 2px rgb(74, 106, 20) @344","input[combobox] \"\" NO-RING @468","button \"Cancel\" outline 2px rgb(74, 106, 20) @524","button \"Close\" outline 2px rgb(74, 106, 20) @344","input[combobox] \"\" NO-RING @468","button \"Cancel\" outline 2px rgb(74, 106, 20) @524","button \"Close\" outline 2px rgb(74, 106, 20) @344"]
+after Escape focus: button "Actions for line 24681357" outline 2px rgb(74, 106, 20) @243 dialog gone: true
+
+TAB WALK /machines/24681358 1280
+1 a "Fieldsort, machines" outline 2px rgb(74, 106, 20) @28
+2 button "Notifications, 4 new" outline 2px rgb(74, 106, 20) @24
+3 button "Settings" outline 2px rgb(74, 106, 20) @24
+4 button "Log out" outline 2px rgb(74, 106, 20) @24
+5 a "Machines" outline 2px rgb(74, 106, 20) @80
+6 a "Customers" outline 2px rgb(74, 106, 20) @114
+7 a "Knowledge Center(opens in a new tab)" outline 2px rgb(74, 106, 20) @781
+8 a "+31 (0)111 23 00 02" outline 2px rgb(74, 106, 20) @852
+9 a "service@fieldsort.example" outline 2px rgb(74, 106, 20) @872
+10 a "Machines" outline 2px rgb(74, 106, 20) @101
+11 a "Sorting line 24681357" outline 2px rgb(74, 106, 20) @99
+12 span[radio] "24 h" outline 2px rgb(74, 106, 20) @136
+13 span[img] "Today 14:30: Usage 50.41%" outline 2px rgb(74, 106, 20) @357
+14 button "Hours the machine ran in the last 24 hou" outline 2px rgb(74, 106, 20) @587
+15 button "Rolls passing per second" outline 2px rgb(74, 106, 20) @587
+16 span[img] "Today 14:30: Belt Speed 3.312 rolls/s" outline 2px rgb(74, 106, 20) @684
+17 button "Share of the belt carrying product" outline 2px rgb(74, 106, 20) @751
+18 span[img] "Today 14:30: Belt Usage 37.06 %" outline 2px rgb(74, 106, 20) @848
+19 button "Sensor signal reliability metric" outline 2px rgb(74, 106, 20) @751
+20 span[img] "Today 14:30: Missed Pulses 4.502 %" outline 2px rgb(74, 106, 20) @848
+21 button "Processor load of the separator's contro" outline 2px rgb(74, 106, 20) @437
+22 span[img] "Today 14:30: Computing Power Usage 50.32" outline 2px rgb(74, 106, 20) @534
+23 button "Sensor signal reliability metric" outline 2px rgb(74, 106, 20) @618
+24 button "14: 4.7" outline 2px rgb(74, 106, 20) @713
+25 span[img] "Today 14:30: M1 53.06 °C, M3 53.54 °C" outline 2px rgb(74, 106, 20) @451
+26 span[img] "Today 14:30: M1 52.37%, M3 42.87%" outline 2px rgb(74, 106, 20) @451
+27 button "Show more" outline 2px rgb(74, 106, 20) @437
+28 a "Fieldsort, machines" outline 2px rgb(74, 106, 20) @20
+29 button "Notifications, 4 new" outline 2px rgb(74, 106, 20) @16
+30 button "Settings" outline 2px rgb(74, 106, 20) @16
+
+READOUT shown on hover: {"x":619.59375,"y":421.265625,"pe":"none"}
+readout after Escape while hovering: true
+readout after moving pointer onto it: true
+
+RAIL hover width: 232
+rail after Escape while hovering: 232
+rail focus: button "Settings" outline 2px rgb(74, 106, 20) @24 width 56
+
+LIVE regions: DIV polite
+pulse animation: fs-pulse infinite
+pause control: false
+pulse with reduced motion: none
+
+SMALL TARGETS 390: A "Machines" 68x16

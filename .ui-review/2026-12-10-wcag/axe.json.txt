@@ -1,0 +1,216 @@
+
+=== machines-1280
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 240,
+   "nodes": [
+    "#base-ui-_R_u2n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u4n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u6n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u8n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "aria-prohibited-attr:1",
+  "color-contrast:1"
+ ]
+}
+
+=== machines-expanded-1280
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 288,
+   "nodes": [
+    "#base-ui-_R_u2n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u4n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u6n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u8n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "aria-prohibited-attr:1",
+  "color-contrast:2"
+ ]
+}
+
+=== machines-menu-1280
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 288,
+   "nodes": [
+    "#base-ui-_R_u2n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u4n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u6n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u8n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "aria-hidden-focus:6",
+  "aria-prohibited-attr:1",
+  "color-contrast:4",
+  "target-size:1"
+ ]
+}
+
+=== machines-dialog-1280
+{
+ "v": [],
+ "inc": [
+  "aria-hidden-focus:2",
+  "color-contrast:1"
+ ]
+}
+
+=== line-1280
+{
+ "v": [],
+ "inc": [
+  "color-contrast:3"
+ ]
+}
+
+=== line-assembly-1280
+{
+ "v": [],
+ "inc": [
+  "color-contrast:4"
+ ]
+}
+
+=== machine-1280
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 216,
+   "nodes": [
+    "#base-ui-_R_7glj9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_7h5j9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_7hlj9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_7i5j9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "color-contrast:75"
+ ]
+}
+
+=== machines-390
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 241,
+   "nodes": [
+    "#base-ui-_R_u2n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u4n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u6n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u8n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "color-contrast:11"
+ ]
+}
+
+=== machines-expanded-390
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 289,
+   "nodes": [
+    "#base-ui-_R_u2n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u4n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u6n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u8n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "color-contrast:13"
+ ]
+}
+
+=== machines-menu-390
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 289,
+   "nodes": [
+    "#base-ui-_R_u2n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u4n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u6n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_u8n8rf6inebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "aria-hidden-focus:6",
+  "color-contrast:13"
+ ]
+}
+
+=== machines-dialog-390
+{
+ "v": [],
+ "inc": [
+  "aria-hidden-focus:2",
+  "color-contrast:1"
+ ]
+}
+
+=== line-390
+{
+ "v": [],
+ "inc": [
+  "color-contrast:1"
+ ]
+}
+
+=== line-assembly-390
+{
+ "v": [],
+ "inc": [
+  "color-contrast:2"
+ ]
+}
+
+=== machine-390
+{
+ "v": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "n": 216,
+   "nodes": [
+    "#base-ui-_R_7glj9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_7h5j9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_7hlj9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute.",
+    "#base-ui-_R_7i5j9f5esnebnaitllb_ :: Fix all of the following:\n  aria-label attribute cannot be u ed on \" pan\" element  with no valid role attribute."
+   ]
+  }
+ ],
+ "inc": [
+  "color-contrast:34"
+ ]
+}

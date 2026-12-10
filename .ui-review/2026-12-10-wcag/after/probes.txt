@@ -1,0 +1,21 @@
+TITLE /machines Machines · Fieldsort
+TITLE /machines/24681357 Sorting line 24681357 · Fieldsort
+TITLE /machines/24681358 Quality Grader 24681358 · Fieldsort
+TITLE /customers Customers · Fieldsort
+
+STRIP focus: span[img] "14:00 to now: Running" NO-RING @674 | readout: undefined
+after 2x ArrowLeft: span[img] "12:00 to 13:00: Down" outline 2px rgb(74, 106, 20) @674 | readout: 12:00 to 13:00UptimeDown
+Escape hides readout: true
+Module 1 label: Module 1: running 47 of 48 half hours, down 22:30 to 23:00. Use the arrow keys to read each block.
+Air label: Compressed air over the last 24 hours: unavailable 3 times, 21:30 to 22:30, 08:30 to 09:00, 13:00 to now.. Use the arrow keys to read each block.
+hover block readout: 19:30 to 20:00Module 1Running
+Escape while hovering block: true
+
+chart readout on hover: true
+chart readout after Escape: false
+
+RAIL hover: 232
+after Escape, pointer still on it: 56
+leave and return: 232
+
+machines list strip tab stops: 10

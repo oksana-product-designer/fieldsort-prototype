@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef, useState, type CSSProperties} from 'react';
+import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {cn} from '@/lib/sodium/utils';
 import {ChartDataTable, ChartTooltipContent, ChartTooltipRow, useDrawn, useElementWidth, useRovingPoints} from '@/components/sodium/ui/chart-parts';
 import {niceScale, tickCount} from '@/components/sodium/ui/chart-scale';
@@ -54,6 +54,14 @@ export function HourlyStems({label, hours, values, valueLabel, valueFormat, heig
   };
   const hide = () => { setActive(null); setAnchor(null); };
   const roving = useRovingPoints(n, show);
+
+  // Escape hides a readout the mouse opened, too, without moving the pointer (WCAG 1.4.13); the next point shows it.
+  useEffect(() => {
+    if (active === null) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') hide(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active]);
 
   // The hours every six, from the first bar, and the hour in progress as Now.
   const ticks = hours.map((h, i) => ({index: i, text: i === last ? 'Now' : h})).filter(t => t.index === last || (t.index % EVERY === 0 && last - t.index >= EVERY / 2));

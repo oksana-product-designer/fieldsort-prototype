@@ -9,7 +9,8 @@ const inter = Inter({variable: '--font-inter', subsets: ['latin']});
 const geistMono = Geist_Mono({variable: '--font-geist-mono', subsets: ['latin']});
 
 export const metadata: Metadata = {
-  title: 'Fieldsort',
+  // Each page names itself first, so tabs, history and screen readers can tell them apart.
+  title: {template: '%s · Fieldsort', default: 'Fieldsort'},
   description: 'Machine monitoring for sorting and grading lines',
 };
 

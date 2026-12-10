@@ -47,7 +47,9 @@ type PaginationLinkProps = React.ComponentProps<'a'> & {
 
 function PaginationLink({className, isActive, disabled, href, children, ...props}: PaginationLinkProps) {
   const size = React.useContext(SizeContext);
+  // Without an href an <a> is not a link, so a disabled one keeps the link role for its name and aria-disabled.
   return <a
+    role={disabled ? 'link' : undefined}
     aria-current={isActive ? 'page' : undefined}
     aria-disabled={disabled || undefined}
     href={disabled ? undefined : href}

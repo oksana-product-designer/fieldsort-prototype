@@ -1,4 +1,7 @@
+import type {Metadata} from 'next';
 import {Empty, EmptyDescription, EmptyHeader, EmptyTitle} from '@/components/sodium/ui/empty-state';
+
+export const metadata: Metadata = {title: 'Customers'};
 
 export default function Customers() {
   return <div className="flex flex-col gap-6 p-6">

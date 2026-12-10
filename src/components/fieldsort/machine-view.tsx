@@ -72,7 +72,9 @@ function Tile({className, children}: {className?: string; children: ReactNode}) 
   return <div className={cn('flex min-w-0 flex-col gap-2 bg-page p-inset', className)}>{children}</div>;
 }
 
-const moduleTone: Record<ModuleId, SeriesTone | 'muted'> = {m1: 'data-2', m2: 'muted', m3: 'data-3'};
+// M1 in slate and M3 in khaki: 3.8:1 apart and different in hue, so the two lines tell apart without colour vision;
+// each is at least 3:1 on the page.
+const moduleTone: Record<ModuleId, SeriesTone | 'muted'> = {m1: 'data-5', m2: 'muted', m3: 'data-3'};
 
 // ---------- Charts ----------
 
@@ -156,7 +158,7 @@ function SparkTile({label, info, value, digits, unit, values, range, limit, lege
 /** The module charts' readout: M1, then M2 with its last value from before the window, then M3. */
 function ModuleReadout({m1, m3, unit, digits, stale, staleAge}: {m1: number; m3: number; unit: string; digits: number; stale: number; staleAge: string}) {
   return <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 gap-y-1">
-    <SeriesSwatch tone="data-2"/><span className="type-label-sm text-text-2">M1</span><span className="text-end type-code-sm text-text-1">{m1.toFixed(digits)}{unit}</span>
+    <SeriesSwatch tone="data-5"/><span className="type-label-sm text-text-2">M1</span><span className="text-end type-code-sm text-text-1">{m1.toFixed(digits)}{unit}</span>
     <SeriesSwatch tone="muted" off/>
     <span className="flex items-center gap-2"><span className="type-label-sm text-text-3">M2</span><span className="type-code-sm text-text-3">{staleAge}</span></span>
     <span className="text-end type-code-sm text-fail-text">{stale.toFixed(1)}{unit}</span>
@@ -169,7 +171,7 @@ function ModuleLegend({limit}: {limit: string}) {
     <SeriesSwatch tone={tone} off={off}/>{name}{off && <span className="sr-only">, no data in this window</span>}
   </span>;
   return <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-    {key('data-2', 'M1')}{key('muted', 'M2', true)}{key('data-3', 'M3')}<LimitKey value={limit}/>
+    {key('data-5', 'M1')}{key('muted', 'M2', true)}{key('data-3', 'M3')}<LimitKey value={limit}/>
   </div>;
 }
 
@@ -184,7 +186,7 @@ function ModuleChart({title, m1, m3, range, domain, gridlines, unit, digits, lim
       label={title}
       summary={`${title} over the last ${RANGES[range].label}: module 1 now ${m1[m1.length - 1].toFixed(digits)}${sep}${unit}, module 3 now ${m3[m3.length - 1].toFixed(digits)}${sep}${unit}, module 2 sent no data in this window. Limit ${limit}${sep}${unit}.`}
       series={[
-        {key: 'm1', label: 'M1', values: m1, tone: 'data-2'},
+        {key: 'm1', label: 'M1', values: m1, tone: 'data-5'},
         {key: 'm2', label: 'M2', values: m1.map(() => null), tone: 'data-3'},
         {key: 'm3', label: 'M3', values: m3, tone: 'data-3'},
       ].filter(s => s.key !== 'm2') as {key: string; label: string; values: number[]; tone: SeriesTone}[]}

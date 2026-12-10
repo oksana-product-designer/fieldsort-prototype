@@ -1,0 +1,117 @@
+
+=== machines-1280
+{
+ "v": [],
+ "inc": [
+  "color-contrast:1"
+ ]
+}
+
+=== machines-expanded-1280
+{
+ "v": [],
+ "inc": [
+  "color-contrast:2"
+ ]
+}
+
+=== machines-menu-1280
+{
+ "v": [],
+ "inc": [
+  "aria-hidden-focus:6",
+  "color-contrast:4",
+  "target-size:1"
+ ]
+}
+
+=== machines-dialog-1280
+{
+ "v": [],
+ "inc": [
+  "aria-hidden-focus:2",
+  "color-contrast:1"
+ ]
+}
+
+=== line-1280
+{
+ "v": [],
+ "inc": [
+  "color-contrast:3"
+ ]
+}
+
+=== line-assembly-1280
+{
+ "v": [],
+ "inc": [
+  "color-contrast:4"
+ ]
+}
+
+=== machine-1280
+{
+ "v": [],
+ "inc": [
+  "color-contrast:75"
+ ]
+}
+
+=== machines-390
+{
+ "v": [],
+ "inc": [
+  "color-contrast:11"
+ ]
+}
+
+=== machines-expanded-390
+{
+ "v": [],
+ "inc": [
+  "color-contrast:13"
+ ]
+}
+
+=== machines-menu-390
+{
+ "v": [],
+ "inc": [
+  "aria-hidden-focus:6",
+  "color-contrast:13"
+ ]
+}
+
+=== machines-dialog-390
+{
+ "v": [],
+ "inc": [
+  "aria-hidden-focus:2",
+  "color-contrast:1"
+ ]
+}
+
+=== line-390
+{
+ "v": [],
+ "inc": [
+  "color-contrast:1"
+ ]
+}
+
+=== line-assembly-390
+{
+ "v": [],
+ "inc": [
+  "color-contrast:2"
+ ]
+}
+
+=== machine-390
+{
+ "v": [],
+ "inc": [
+  "color-contrast:34"
+ ]
+}

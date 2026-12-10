@@ -11,7 +11,7 @@ import {DarkTooltip} from './dark-tooltip';
 // and its screen-reader table. Sodium's own ChartPlot fixes the readout and rounds the y axis to nice ticks; this plot
 // takes a fixed y range, its own gridlines, a dashed limit and a custom readout, which the machine page needs.
 
-export type SeriesTone = 'accent' | 'data-2' | 'data-3';
+export type SeriesTone = 'accent' | 'data-2' | 'data-3' | 'data-5';
 
 export type TimeSeries = {
   key: string;
@@ -22,7 +22,7 @@ export type TimeSeries = {
   area?: boolean;
 };
 
-export const toneText: Record<SeriesTone, string> = {accent: 'text-accent-text', 'data-2': 'text-data-2', 'data-3': 'text-data-3'};
+export const toneText: Record<SeriesTone, string> = {accent: 'text-accent-text', 'data-2': 'text-data-2', 'data-3': 'text-data-3', 'data-5': 'text-data-5'};
 
 /** A series' key: an 8px square, filled, or its edge alone when the series has no data. */
 export function SeriesSwatch({tone, off}: {tone: SeriesTone | 'muted'; off?: boolean}) {
@@ -86,6 +86,14 @@ export function TimeChart({label, summary, series, domain, gridlines = [], yForm
   const latest = useRef(show);
   latest.current = show;
   useEffect(() => { if (active !== null) latest.current(active); }, [series, active]);
+
+  // Escape hides a readout the mouse opened, too, without moving the pointer (WCAG 1.4.13); the next point shows it.
+  useEffect(() => {
+    if (active === null) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') hide(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active]);
 
   // A readout fixed to the viewport would drift on scroll, so it closes.
   useEffect(() => {

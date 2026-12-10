@@ -105,7 +105,8 @@
 
 /* The sidebar as a rail from 769 to 1280 wide. The aside keeps the rail's width in the layout; the panel inside it
    holds its full-width content and clips it to the icons, and widens over the page on hover (after a short pause,
-   so passing the pointer across does not open it) or while it holds keyboard focus. The labels fade in as it opens. */
+   so passing the pointer across does not open it) or while it holds keyboard focus. The labels fade in as it opens.
+   Escape marks it dismissed, which folds it until the pointer leaves. */
 @media (min-width: 769px) and (max-width: 1280px) {
   .sodium [data-fs-side] { z-index: var(--z-raised); width: var(--fs-rail); }
   .sodium [data-fs-side-panel] {
@@ -113,10 +114,10 @@
     transition: width var(--dur-state) var(--ease-out);
   }
   .sodium [data-fs-side-panel] > * { width: var(--fs-sidebar); flex-shrink: 0; }
-  .sodium [data-fs-side-panel]:hover { width: var(--fs-sidebar); transition-delay: 150ms; }
+  .sodium [data-fs-side-panel]:hover:not([data-fs-dismissed]) { width: var(--fs-sidebar); transition-delay: 150ms; }
   .sodium [data-fs-side-panel]:focus-within { width: var(--fs-sidebar); transition-delay: 0ms; }
   .sodium [data-fs-side-panel] [data-fs-side-label] { transition: opacity var(--dur-state) var(--ease-out); }
-  .sodium [data-fs-side-panel]:not(:hover, :focus-within) [data-fs-side-label] { opacity: 0; }
+  .sodium [data-fs-side-panel]:not(:focus-within):is(:not(:hover), [data-fs-dismissed]) [data-fs-side-label] { opacity: 0; }
   .sodium [data-fs-side-panel]:hover [data-fs-side-label] { transition-delay: 150ms; }
   /* Folded, a nav link is a square around its icon, inset from the rail's edges by the nav's padding, so the current
      page's fill and the hover wash sit on the icon alone. Opened, it takes the full row again. */
@@ -124,7 +125,7 @@
     overflow: hidden;
     transition: width var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
-  .sodium [data-fs-side-panel]:not(:hover, :focus-within) nav a { width: calc(var(--fs-rail) - 2 * var(--space-2)); }
+  .sodium [data-fs-side-panel]:not(:focus-within):is(:not(:hover), [data-fs-dismissed]) nav a { width: calc(var(--fs-rail) - 2 * var(--space-2)); }
   .sodium [data-fs-side-panel]:hover nav a { transition-delay: 150ms; }
 }
 @media (min-width: 769px) and (max-width: 1280px) and (prefers-reduced-motion: reduce) {
